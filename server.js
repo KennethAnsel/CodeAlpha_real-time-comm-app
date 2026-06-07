@@ -2,11 +2,12 @@ const express = require('express');
 const app = express();
 const http = require('http').createServer(app);
 const io = require('socket.io')(http);
+const { exec } = require('child_process');
 
-// Use the environment's port or default to 3000 for local development
+// Use environment port or default to 3000
 const PORT = process.env.PORT || 3000;
 
-// Serve frontend static files
+// Serve frontend static files from the public folder
 app.use(express.static('public'));
 
 // Track active rooms and users
@@ -56,7 +57,18 @@ io.on('connection', (socket) => {
     });
 });
 
-// Binding to '0.0.0.0' allows the container on Render to accept external incoming requests
+// Bind server, print underlined blue URL, and auto-launch the browser
 http.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server running securely on port ${PORT}`);
+    const url = `http://localhost:${PORT}`;
+    
+    // Using terminal ANSI escape codes to make the link blue and underlined in VSCode
+    console.log(`\n🚀 Server is live!`);
+    console.log(`🔗 Clickable Link: \x1b[4m\x1b[36m${url}\x1b[0m`);
+    console.log(`📦 Launching default browser automatically...\n`);
+
+    // Operating system checker to run the launch command
+    const startCommand = process.platform === 'win32' ? `start ${url}` : 
+                         process.platform === 'darwin' ? `open ${url}` : `xdg-open ${url}`;
+    
+    exec(startCommand);
 });
