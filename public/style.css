@@ -1,0 +1,34 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body, html { height: 100%; background: #121214; color: #fff; overflow: hidden; }
+
+.app-container { display: flex; height: 100vh; width: 100vw; }
+.video-section { flex: 1; display: flex; flex-direction: column; background: #1a1a1e; border-right: 2px solid #2d2d34; }
+
+.video-grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; padding: 20px; align-content: center; justify-items: center; }
+.video-wrapper { position: relative; width: 100%; max-width: 400px; aspect-ratio: 4/3; background: #000; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+video { width: 100%; height: 100%; object-fit: cover; }
+.video-label { position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.6); padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+
+.controls { height: 70px; display: flex; justify-content: center; align-items: center; gap: 15px; background: #121214; }
+button { padding: 10px 16px; background: #3b82f6; border: none; color: white; border-radius: 6px; cursor: pointer; font-weight: 600; transition: background 0.2s; }
+button:hover { background: #2563eb; }
+#clear-board { background: #ef4444; }
+#clear-board:hover { background: #dc2626; }
+
+.tools-section { width: 400px; display: flex; flex-direction: column; background: #1e1e24; }
+.tabs { display: flex; background: #121214; }
+.tabs button { flex: 1; border-radius: 0; background: #1e1e24; color: #aaa; border-bottom: 2px solid transparent; }
+.tabs button.active { color: #fff; background: #1e1e24; border-bottom: 2px solid #3b82f6; }
+
+.tab-content { display: none; flex: 1; flex-direction: column; padding: 15px; position: relative; overflow: hidden; }
+.tab-content.active { display: flex; }
+
+#whiteboard { background: #fff; border-radius: 6px; width: 100%; flex: 1; cursor: crosshair; }
+.canvas-controls { margin-top: 10px; display: flex; justify-content: flex-end; }
+
+.chat-box { flex: 1; background: #121214; border-radius: 6px; padding: 10px; overflow-y: auto; margin-bottom: 10px; font-size: 14px; }
+.chat-msg { margin-bottom: 8px; line-height: 1.4; }
+.chat-msg span { font-weight: bold; color: #60a5fa; }
+.chat-input-area { display: flex; gap: 8px; align-items: center; }
+#chat-input { flex: 1; padding: 10px; background: #2d2d34; border: none; color: white; border-radius: 6px; }
+.file-label { font-size: 20px; cursor: pointer; padding: 5px; }

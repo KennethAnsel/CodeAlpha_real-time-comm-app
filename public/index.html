@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collaborate Live</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <div class="video-section">
+            <div id="video-grid" class="video-grid">
+                <div class="video-wrapper">
+                    <video id="local-video" autoplay playsinline muted></video>
+                    <div class="video-label">You</div>
+                </div>
+            </div>
+            <div class="controls">
+                <button id="toggle-mic">Mute Mic</button>
+                <button id="toggle-video">Stop Video</button>
+                <button id="share-screen">Share Screen</button>
+            </div>
+        </div>
+
+        <div class="tools-section">
+            <div class="tabs">
+                <button id="tab-whiteboard" class="active">Whiteboard</button>
+                <button id="tab-chat">Chat & Files</button>
+            </div>
+
+            <div id="whiteboard-container" class="tab-content active">
+                <canvas id="whiteboard"></canvas>
+                <div class="canvas-controls">
+                    <button id="clear-board">Clear</button>
+                </div>
+            </div>
+
+            <div id="chat-container" class="tab-content">
+                <div id="chat-box" class="chat-box"></div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Type a message...">
+                    <label for="file-input" class="file-label">📎</label>
+                    <input type="file" id="file-input" style="display:none;">
+                    <button id="send-btn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
